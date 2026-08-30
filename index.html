@@ -57,13 +57,15 @@
         .badge-biaya { background: #2c3e50; }
         .btn-salin-v4 { min-width: auto; width: auto; padding: 6px 10px; font-size: 11px; background-color: #7f8c8d; border-radius: 4px; color: white; }
         .btn-salin-v4:hover { background-color: #2c3e50; }
+        .salin-row { display: flex; align-items: center; gap: 6px; margin-top: 5px; }
+        .input-bet-hasil { width: 70px; padding: 6px; font-size: 12px; font-weight: bold; border: 1px solid #ccc; border-radius: 4px; text-align: center; color: #2c3e50; }
         hr { border: 1px solid #ddd; margin: 20px 0; }
     </style>
 </head>
 <body>
 <div class="container">
-    <h2>Generator Master 4D 3D 2D & Filter V6</h2>
-    <p class="subtitle">AS KOP + Sistem Pecah Hanya Hitung 2D (KEPALA-EKOR)</p>
+    <h2>Generator Master 4D 3D 2D & Filter Angka Dobel </h2>
+    <p class="subtitle">AS KOP + Sistem Pecah 2D; hasil dipisah untuk digit kembar (min. 2 kali)</p>
 
     <div class="section-border">
         <div class="section-title" style="color: #28a745;">1. ANGKA TARUNG KEPALA & EKOR (AS-KOP-KEP-EKOR)</div>
@@ -122,9 +124,6 @@
         <div class="result-box-v4 all-match" id="box-all">
             <div class="result-header-v4">
                 <div class="result-title-v4" id="title-all">Semua Masuk (0 Pecah) <span class="badge" id="count-all">0</span> <span class="badge badge-biaya" id="total-all">Rp 0</span></div>
-                <div class="bet-control-row">
-                    <input type="number" class="input-bet-individual" id="bet-all" value="1000" min="0" step="100" oninput="hitungUlangBiaya()">
-                </div>
             </div>
             <div id="out-all-4d-wrap" class="result-output-group"><div class="result-output-label">4D (AS+KOP+2D):</div><div class="result-output-v4" id="out-all-4d">-</div><button class="btn-salin-v4" onclick="salinFormatBet('out-all-4d','bet-all',this)">Salin 4D + Bet</button></div>
             <div id="out-all-3d-wrap" class="result-output-group"><div class="result-output-label">3D (KOP+2D):</div><div class="result-output-v4" id="out-all-3d">-</div><button class="btn-salin-v4" onclick="salinFormatBet('out-all-3d','bet-all',this)">Salin 3D + Bet</button></div>
@@ -134,7 +133,6 @@
         <div class="result-box-v4 match-1" id="box-1">
             <div class="result-header-v4">
                 <div class="result-title-v4">Pecah 1 AM <span class="badge" id="count-1">0</span> <span class="badge badge-biaya" id="total-1">Rp 0</span></div>
-                <div class="bet-control-row"><input type="number" class="input-bet-individual" id="bet-1" value="1000" min="0" step="100" oninput="hitungUlangBiaya()"></div>
             </div>
             <div class="result-output-group"><div class="result-output-label">4D:</div><div class="result-output-v4" id="out-1-4d">-</div><button class="btn-salin-v4" onclick="salinFormatBet('out-1-4d','bet-1',this)">Salin 4D</button></div>
             <div class="result-output-group"><div class="result-output-label">3D:</div><div class="result-output-v4" id="out-1-3d">-</div><button class="btn-salin-v4" onclick="salinFormatBet('out-1-3d','bet-1',this)">Salin 3D</button></div>
@@ -144,7 +142,6 @@
         <div class="result-box-v4 match-2" id="box-2">
             <div class="result-header-v4">
                 <div class="result-title-v4">Pecah 2 AM <span class="badge" id="count-2">0</span> <span class="badge badge-biaya" id="total-2">Rp 0</span></div>
-                <div class="bet-control-row"><input type="number" class="input-bet-individual" id="bet-2" value="1000" min="0" step="100" oninput="hitungUlangBiaya()"></div>
             </div>
             <div class="result-output-group"><div class="result-output-label">4D:</div><div class="result-output-v4" id="out-2-4d">-</div><button class="btn-salin-v4" onclick="salinFormatBet('out-2-4d','bet-2',this)">Salin 4D</button></div>
             <div class="result-output-group"><div class="result-output-label">3D:</div><div class="result-output-v4" id="out-2-3d">-</div><button class="btn-salin-v4" onclick="salinFormatBet('out-2-3d','bet-2',this)">Salin 3D</button></div>
@@ -154,7 +151,6 @@
         <div class="result-box-v4 match-3" id="box-3">
             <div class="result-header-v4">
                 <div class="result-title-v4">Pecah 3 AM <span class="badge" id="count-3">0</span> <span class="badge badge-biaya" id="total-3">Rp 0</span></div>
-                <div class="bet-control-row"><input type="number" class="input-bet-individual" id="bet-3" value="1000" min="0" step="100" oninput="hitungUlangBiaya()"></div>
             </div>
             <div class="result-output-group"><div class="result-output-label">4D:</div><div class="result-output-v4" id="out-3-4d">-</div><button class="btn-salin-v4" onclick="salinFormatBet('out-3-4d','bet-3',this)">Salin 4D</button></div>
             <div class="result-output-group"><div class="result-output-label">3D:</div><div class="result-output-v4" id="out-3-3d">-</div><button class="btn-salin-v4" onclick="salinFormatBet('out-3-3d','bet-3',this)">Salin 3D</button></div>
@@ -164,7 +160,6 @@
         <div class="result-box-v4 match-4" id="box-4">
             <div class="result-header-v4">
                 <div class="result-title-v4">Pecah 4+ AM <span class="badge" id="count-4">0</span> <span class="badge badge-biaya" id="total-4">Rp 0</span></div>
-                <div class="bet-control-row"><input type="number" class="input-bet-individual" id="bet-4" value="1000" min="0" step="100" oninput="hitungUlangBiaya()"></div>
             </div>
             <div class="result-output-group"><div class="result-output-label">4D:</div><div class="result-output-v4" id="out-4-4d">-</div><button class="btn-salin-v4" onclick="salinFormatBet('out-4-4d','bet-4',this)">Salin 4D</button></div>
             <div class="result-output-group"><div class="result-output-label">3D:</div><div class="result-output-v4" id="out-4-3d">-</div><button class="btn-salin-v4" onclick="salinFormatBet('out-4-3d','bet-4',this)">Salin 3D</button></div>
@@ -264,6 +259,41 @@ function buildCombosForBucket(set2D, asSet, kopSet){
     return {c3:Array.from(set3D).sort(), c4:Array.from(set4D).sort()};
 }
 
+// Digit kembar adalah digit yang muncul minimal dua kali dalam satu nomor,
+// misalnya 00 (2D), 121 (3D), atau 1223 (4D).
+function pisahkanAngkaKembar(daftar){
+    let unik=[];
+    let kembar=[];
+    daftar.forEach(nomor=>{
+        if(/(.).*\1/.test(nomor)) kembar.push(nomor);
+        else unik.push(nomor);
+    });
+    return {unik, kembar};
+}
+
+function buatOutputTerpisah(outputId, daftar, label, pesanKosong){
+    let outputLama=document.getElementById(outputId);
+    let grup=outputLama ? outputLama.closest('.result-output-group') : document.querySelector('[data-output-base="'+outputId+'"]');
+    if(!grup) return;
+
+    grup.dataset.outputBase=outputId;
+    let hasil=pisahkanAngkaKembar(daftar);
+    let idUnik=outputId+'-unik';
+    let idKembar=outputId+'-kembar';
+    let betUnik='bet-'+idUnik;
+    let betKembar='bet-'+idKembar;
+
+    grup.innerHTML='<div class="result-output-label">'+label+' — Tanpa digit sama ('+hasil.unik.length+' line):</div>'+
+        '<div class="result-output-v4" id="'+idUnik+'"></div>'+
+        '<div class="salin-row"><span class="result-output-label" style="margin:0;">Bet:</span><input type="number" class="input-bet-hasil" id="'+betUnik+'" data-bet-output data-line-count="'+hasil.unik.length+'" value="1000" min="0" step="100" aria-label="Nilai bet" oninput="hitungUlangBiaya()"><button class="btn-salin-v4" onclick="salinFormatBet(\''+idUnik+'\',\''+betUnik+'\',this)">Salin Tanpa Kembar</button></div>'+
+        '<div class="result-output-label" style="margin-top:8px;">'+label+' — Kembar (digit sama min. 2 kali) ('+hasil.kembar.length+' line):</div>'+
+        '<div class="result-output-v4" id="'+idKembar+'"></div>'+
+        '<div class="salin-row"><span class="result-output-label" style="margin:0;">Bet:</span><input type="number" class="input-bet-hasil" id="'+betKembar+'" data-bet-output data-line-count="'+hasil.kembar.length+'" value="1000" min="0" step="100" aria-label="Nilai bet" oninput="hitungUlangBiaya()"><button class="btn-salin-v4" onclick="salinFormatBet(\''+idKembar+'\',\''+betKembar+'\',this)">Salin Kembar</button></div>';
+
+    document.getElementById(idUnik).innerText=hasil.unik.length>0 ? hasil.unik.join('*') : (pesanKosong||'-');
+    document.getElementById(idKembar).innerText=hasil.kembar.length>0 ? hasil.kembar.join('*') : '-';
+}
+
 function prosesAngkaMain(){
     let rawAngka=document.getElementById('inputAngka').value;
     let rawFilter=document.getElementById('inputFilter').value;
@@ -332,24 +362,20 @@ function tampilkanHasilKategori(kode,set2D,asSet,kopSet){
     let id4D = kode==='all' ? 'out-all-4d' : 'out-'+kode+'-4d';
 
     document.getElementById(idCount).innerText=arr2D.length+" Line";
-    document.getElementById(id2D).innerText=arr2D.length>0?arr2D.join('*'):'-';
-
     let combos=buildCombosForBucket(arr2D,asSet,kopSet);
-    document.getElementById(id3D).innerText=combos.c3.length>0?combos.c3.join('*'):'- (Isi KOP untuk 3D)';
-    document.getElementById(id4D).innerText=combos.c4.length>0?combos.c4.join('*'):'- (Isi AS+KOP untuk 4D)';
+    buatOutputTerpisah(id4D,combos.c4,'4D','- (Isi AS+KOP untuk 4D)');
+    buatOutputTerpisah(id3D,combos.c3,'3D','- (Isi KOP untuk 3D)');
+    buatOutputTerpisah(id2D,arr2D,'2D Acuan');
 }
 
 function hitungUlangBiaya(){
-    let betAll=parseFloat(document.getElementById('bet-all').value)||0;
-    let bet1=parseFloat(document.getElementById('bet-1').value)||0;
-    let bet2=parseFloat(document.getElementById('bet-2').value)||0;
-    let bet3=parseFloat(document.getElementById('bet-3').value)||0;
-    let bet4=parseFloat(document.getElementById('bet-4').value)||0;
-    document.getElementById('total-all').innerText=formatRupiah(globalCounts.all*betAll);
-    document.getElementById('total-1').innerText=formatRupiah(globalCounts.p1*bet1);
-    document.getElementById('total-2').innerText=formatRupiah(globalCounts.p2*bet2);
-    document.getElementById('total-3').innerText=formatRupiah(globalCounts.p3*bet3);
-    document.getElementById('total-4').innerText=formatRupiah(globalCounts.p4*bet4);
+    ['all','1','2','3','4'].forEach(kode=>{
+        let box=document.getElementById('box-'+kode);
+        let total=Array.from(box.querySelectorAll('[data-bet-output]')).reduce((jumlah,input)=>{
+            return jumlah+((parseFloat(input.value)||0)*(parseInt(input.dataset.lineCount,10)||0));
+        },0);
+        document.getElementById('total-'+kode).innerText=formatRupiah(total);
+    });
 }
 function salinFormatBet(outputId,betInputId,btn){
     let isi=document.getElementById(outputId).innerText;
@@ -365,7 +391,7 @@ function resetSemua(){
 }
 function resetAngkaMainOnly(){
     document.getElementById('inputAngka').value=""; document.getElementById('inputFilter').value="";
-    ["bet-all","bet-1","bet-2","bet-3","bet-4"].forEach(id=>document.getElementById(id).value="1000");
+    document.querySelectorAll('[data-bet-output]').forEach(input=>input.value="1000");
     document.getElementById('hasilSeksi').style.display='none';
 }
 </script>
