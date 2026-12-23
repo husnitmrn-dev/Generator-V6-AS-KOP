@@ -176,12 +176,19 @@ function getAngkaMati(){ let raw=document.getElementById('inputAngkaMati').value
 function isAngkaMati(line2D){ let daftar=getAngkaMati(); if(daftar.length===0) return false; return daftar.includes(line2D); }
 
 let globalCounts={all:0,p1:0,p2:0,p3:0,p4:0};
-let globalData={asSet:[],kopSet:[],master2D:[]};
+let globalData={asSet:[],kopSet:[],master2D:[],sourceBy2D:{}};
 
 function prosesGabungan(){
     let kombinasi2D=new Set();
+    let sourceBy2D={};
     let asSet=new Set();
     let kopSet=new Set();
+    function tambahKombinasi2D(line,kopSource){
+        if(isAngkaMati(line)) return;
+        kombinasi2D.add(line);
+        if(!sourceBy2D[line]) sourceBy2D[line]={kopSet:new Set()};
+        kopSource.split('').forEach(d=>sourceBy2D[line].kopSet.add(d));
+    }
 
     // 1. Poltar
     let asVal=document.getElementById('grupAs').value;
@@ -197,10 +204,10 @@ function prosesGabungan(){
         let arrKep=kepVal.split(''); let arrEkor=ekorVal.split('');
         arrKep.forEach(kep=>{ arrEkor.forEach(ekor=>{
             let line=kep+ekor;
-            if(!isAngkaMati(line)) kombinasi2D.add(line);
+            tambahKombinasi2D(line,kopVal);
             if(isBBPoltar){
                 let keb=ekor+kep;
-                if(!isAngkaMati(keb)) kombinasi2D.add(keb);
+                tambahKombinasi2D(keb,kopVal);
             }
         }); });
     }
@@ -219,10 +226,10 @@ function prosesGabungan(){
         for(let i=0;i<arr.length;i++){
             for(let j=0;j<arr.length;j++){
                 let line=arr[i]+arr[j];
-                if(!isAngkaMati(line)) kombinasi2D.add(line);
+                tambahKombinasi2D(line,tdKopVal);
                 if(isBBTardal){
                     let keb=arr[j]+arr[i];
-                    if(!isAngkaMati(keb)) kombinasi2D.add(keb);
+                    tambahKombinasi2D(keb,tdKopVal);
                 }
             }
         }
@@ -234,26 +241,27 @@ function prosesGabungan(){
     let arrAs=Array.from(asSet).sort();
     let arrKop=Array.from(kopSet).sort();
 
-    globalData={asSet:arrAs,kopSet:arrKop,master2D:arr2D};
+    globalData={asSet:arrAs,kopSet:arrKop,master2D:arr2D,sourceBy2D};
 
     document.getElementById('inputAngka').value=arr2D.join('*');
     document.getElementById('inputAngka').scrollIntoView({behavior:'smooth',block:'center'});
     prosesAngkaMain();
 }
 
-function buildCombosForBucket(set2D, asSet, kopSet){
+function buildCombosForBucket(set2D, asSet, kopSet, sourceBy2D){
     let set3D=new Set();
     let set4D=new Set();
     set2D.forEach(d2=>{
-        kopSet.forEach(k=>{
+        let sourceKopSet=sourceBy2D && sourceBy2D[d2] ? sourceBy2D[d2].kopSet : kopSet;
+        let sourceKop=Array.from(sourceKopSet);
+        sourceKop.forEach(k=>{
             set3D.add(k+d2);
             asSet.forEach(a=>{
                 set4D.add(a+k+d2);
             });
         });
-        // Jika tidak ada KOP, 3D kosong. Jika tidak ada AS tapi ada KOP, 4D tetap kosong.
-        // Jika hanya AS tanpa KOP, 4D tidak terbentuk karena butuh KOP. Untuk kasus khusus AS ada KOP kosong, anggap 4D = AS+2D? Kita handle:
-        if(kopSet.length===0){
+        // Jika KOP kosong, 3D kosong dan 4D memakai fallback AS+2D.
+        if(sourceKop.length===0){
             asSet.forEach(a=>{ set4D.add(a+d2); }); // AS+2D sebagai fallback jika KOP kosong
         }
     });
@@ -303,6 +311,7 @@ function prosesAngkaMain(){
     let listFilter=rawFilter.split(',').map(i=>i.trim()).filter(i=>i!=="");
 
     let asSet=globalData.asSet||[]; let kopSet=globalData.kopSet||[];
+    let sourceBy2D=document.getElementById('inputAngka').value.trim()===globalData.master2D.join('*') ? globalData.sourceBy2D : null;
     // Jika user edit manual inputAngka tanpa klik gabung, coba ambil AS KOP dari input atas lagi
     if(asSet.length===0 || kopSet.length===0){
         let tmpAs=new Set([...(document.getElementById('grupAs').value||''),...(document.getElementById('tdAs').value||'')]);
@@ -321,7 +330,7 @@ function prosesAngkaMain(){
     if(listFilter.length===0){
         let semua=new Set(listAngka);
         globalCounts={all:semua.size,p1:0,p2:0,p3:0,p4:0};
-        tampilkanHasilKategori('all',semua,asSet,kopSet,listFilter);
+        tampilkanHasilKategori('all',semua,asSet,kopSet,listFilter,sourceBy2D);
         document.getElementById('box-all').style.display='block';
         hitungUlangBiaya();
         document.getElementById('hasilSeksi').style.display='block';
@@ -345,17 +354,17 @@ function prosesAngkaMain(){
 
     globalCounts.all=semuaMasuk.size; globalCounts.p1=pecah1.size; globalCounts.p2=pecah2.size; globalCounts.p3=pecah3.size; globalCounts.p4=pecah4Plus.size;
 
-    if(semuaMasuk.size>0){ tampilkanHasilKategori('all',semuaMasuk,asSet,kopSet,listFilter); document.getElementById('box-all').style.display='block'; }
-    if(pecah1.size>0){ tampilkanHasilKategori('1',pecah1,asSet,kopSet,listFilter); document.getElementById('box-1').style.display='block'; }
-    if(pecah2.size>0){ tampilkanHasilKategori('2',pecah2,asSet,kopSet,listFilter); document.getElementById('box-2').style.display='block'; }
-    if(pecah3.size>0){ tampilkanHasilKategori('3',pecah3,asSet,kopSet,listFilter); document.getElementById('box-3').style.display='block'; }
-    if(pecah4Plus.size>0){ tampilkanHasilKategori('4',pecah4Plus,asSet,kopSet,listFilter); document.getElementById('box-4').style.display='block'; }
+    if(semuaMasuk.size>0){ tampilkanHasilKategori('all',semuaMasuk,asSet,kopSet,listFilter,sourceBy2D); document.getElementById('box-all').style.display='block'; }
+    if(pecah1.size>0){ tampilkanHasilKategori('1',pecah1,asSet,kopSet,listFilter,sourceBy2D); document.getElementById('box-1').style.display='block'; }
+    if(pecah2.size>0){ tampilkanHasilKategori('2',pecah2,asSet,kopSet,listFilter,sourceBy2D); document.getElementById('box-2').style.display='block'; }
+    if(pecah3.size>0){ tampilkanHasilKategori('3',pecah3,asSet,kopSet,listFilter,sourceBy2D); document.getElementById('box-3').style.display='block'; }
+    if(pecah4Plus.size>0){ tampilkanHasilKategori('4',pecah4Plus,asSet,kopSet,listFilter,sourceBy2D); document.getElementById('box-4').style.display='block'; }
 
     hitungUlangBiaya();
     document.getElementById('hasilSeksi').style.display='block';
 }
 
-function tampilkanHasilKategori(kode,set2D,asSet,kopSet,listFilter){
+function tampilkanHasilKategori(kode,set2D,asSet,kopSet,listFilter,sourceBy2D){
     let arr2D=Array.from(set2D).sort();
     let id2D = kode==='all' ? 'out-all' : 'out-'+kode;
     let idCount = kode==='all' ? 'count-all' : 'count-'+kode;
@@ -363,7 +372,7 @@ function tampilkanHasilKategori(kode,set2D,asSet,kopSet,listFilter){
     let id4D = kode==='all' ? 'out-all-4d' : 'out-'+kode+'-4d';
 
     document.getElementById(idCount).innerText=arr2D.length+" Line";
-    let combos=buildCombosForBucket(arr2D,asSet,kopSet);
+    let combos=buildCombosForBucket(arr2D,asSet,kopSet,sourceBy2D);
     buatOutputTerpisah(id4D,combos.c4,'4D','- (Isi AS+KOP untuk 4D)');
     buatOutputTerpisah(id3D,combos.c3,'3D','- (Isi KOP untuk 3D)');
     buatOutputTerpisah(id2D,arr2D,'2D Acuan');
@@ -397,7 +406,7 @@ function salinFormatBet(outputId,betInputId,btn){
 function resetSemua(){
     ['grupAs','grupKop','grupKepala','grupEkor','tdAs','tdKop','td2D','inputAngkaMati'].forEach(id=>{document.getElementById(id).value="";});
     resetAngkaMainOnly();
-    globalData={asSet:[],kopSet:[],master2D:[]};
+    globalData={asSet:[],kopSet:[],master2D:[],sourceBy2D:{}};
 }
 function resetAngkaMainOnly(){
     document.getElementById('inputAngka').value=""; document.getElementById('inputFilter').value="";
