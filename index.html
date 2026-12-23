@@ -71,10 +71,16 @@
     <div class="section-border">
         <div class="section-title" style="color: #28a745;">1. ANGKA TARUNG KEPALA & EKOR (AS-KOP-KEP-EKOR)</div>
         <div class="form-row-inline">
-            <div class="form-group-inline"><label>AS</label><input type="text" id="grupAs" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
-            <div class="form-group-inline"><label>KOP</label><input type="text" id="grupKop" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
-            <div class="form-group-inline"><label>KEPALA</label><input type="text" id="grupKepala" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
-            <div class="form-group-inline"><label>EKOR</label><input type="text" id="grupEkor" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
+            <div class="form-group-inline"><label>Tarung 1 AS</label><input type="text" id="grupAs" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
+            <div class="form-group-inline"><label>Tarung 1 KOP</label><input type="text" id="grupKop" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
+            <div class="form-group-inline"><label>Tarung 1 KEPALA</label><input type="text" id="grupKepala" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
+            <div class="form-group-inline"><label>Tarung 1 EKOR</label><input type="text" id="grupEkor" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
+        </div>
+        <div class="form-row-inline">
+            <div class="form-group-inline"><label>Tarung 2 AS</label><input type="text" id="grupAs2" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
+            <div class="form-group-inline"><label>Tarung 2 KOP</label><input type="text" id="grupKop2" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
+            <div class="form-group-inline"><label>Tarung 2 KEPALA</label><input type="text" id="grupKepala2" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
+            <div class="form-group-inline"><label>Tarung 2 EKOR</label><input type="text" id="grupEkor2" class="input-angka" placeholder="0-9" inputmode="numeric" oninput="validasiInput(this)"></div>
         </div>
         <label class="checkbox-bb"><input type="checkbox" id="bbPoltar" checked> Otomatis Bolak-Balik 2D (KEP-EKOR)</label>
     </div>
@@ -82,9 +88,14 @@
     <div class="section-border tarik-dalam">
         <div class="section-title" style="color: #6f42c1;">2. ANGKA TARUNG DALAM (AS-KOP-2D)</div>
         <div class="form-row-inline">
-            <div class="form-group-inline"><label>Tardal AS</label><input type="text" id="tdAs" class="input-angka" placeholder="Angka..." inputmode="numeric" oninput="validasiInput(this)"></div>
-            <div class="form-group-inline"><label>Tardal KOP</label><input type="text" id="tdKop" class="input-angka" placeholder="Angka..." inputmode="numeric" oninput="validasiInput(this)"></div>
-            <div class="form-group-inline"><label>Tardal 2D</label><input type="text" id="td2D" class="input-angka" placeholder="Angka..." inputmode="numeric" oninput="validasiInput(this)"></div>
+            <div class="form-group-inline"><label>Tardal 1 AS</label><input type="text" id="tdAs" class="input-angka" placeholder="Angka..." inputmode="numeric" oninput="validasiInput(this)"></div>
+            <div class="form-group-inline"><label>Tardal 1 KOP</label><input type="text" id="tdKop" class="input-angka" placeholder="Angka..." inputmode="numeric" oninput="validasiInput(this)"></div>
+            <div class="form-group-inline"><label>Tardal 1 2D</label><input type="text" id="td2D" class="input-angka" placeholder="Angka..." inputmode="numeric" oninput="validasiInput(this)"></div>
+        </div>
+        <div class="form-row-inline">
+            <div class="form-group-inline"><label>Tardal 2 AS</label><input type="text" id="tdAs2" class="input-angka" placeholder="Angka..." inputmode="numeric" oninput="validasiInput(this)"></div>
+            <div class="form-group-inline"><label>Tardal 2 KOP</label><input type="text" id="tdKop2" class="input-angka" placeholder="Angka..." inputmode="numeric" oninput="validasiInput(this)"></div>
+            <div class="form-group-inline"><label>Tardal 2 2D</label><input type="text" id="td2D2" class="input-angka" placeholder="Angka..." inputmode="numeric" oninput="validasiInput(this)"></div>
         </div>
         <label class="checkbox-bb"><input type="checkbox" id="bbTardal" checked> Otomatis Bolak-Balik 2D (Tardal)</label>
     </div>
@@ -121,6 +132,11 @@
     </div>
 
     <div class="result-container" id="hasilSeksi" style="display:none;">
+        <div class="form-group">
+            <label for="namaFileXlsx">Nama file XLSX:</label>
+            <input type="text" id="namaFileXlsx" value="hasil-filter-am" placeholder="Masukkan nama file">
+        </div>
+        <div class="btn-group"><button class="btn-primary" onclick="unduhHasilXlsx()">Unduh Semua Hasil XLSX</button></div>
         <!-- Boxes will be generated by JS but keep structure -->
         <div class="result-box-v4 all-match" id="box-all">
             <div class="result-header-v4">
@@ -191,49 +207,68 @@ function prosesGabungan(){
     }
 
     // 1. Poltar
-    let asVal=document.getElementById('grupAs').value;
-    let kopVal=document.getElementById('grupKop').value;
-    let kepVal=document.getElementById('grupKepala').value;
-    let ekorVal=document.getElementById('grupEkor').value;
+    let poltarSets=[
+        {
+            as:document.getElementById('grupAs').value,
+            kop:document.getElementById('grupKop').value,
+            kepala:document.getElementById('grupKepala').value,
+            ekor:document.getElementById('grupEkor').value
+        },
+        {
+            as:document.getElementById('grupAs2').value,
+            kop:document.getElementById('grupKop2').value,
+            kepala:document.getElementById('grupKepala2').value,
+            ekor:document.getElementById('grupEkor2').value
+        }
+    ];
     let isBBPoltar=document.getElementById('bbPoltar').checked;
 
-    if(asVal) asVal.split('').forEach(d=>asSet.add(d));
-    if(kopVal) kopVal.split('').forEach(d=>kopSet.add(d));
-
-    if(kepVal!=="" && ekorVal!==""){
-        let arrKep=kepVal.split(''); let arrEkor=ekorVal.split('');
-        arrKep.forEach(kep=>{ arrEkor.forEach(ekor=>{
-            let line=kep+ekor;
-            tambahKombinasi2D(line,kopVal);
-            if(isBBPoltar){
-                let keb=ekor+kep;
-                tambahKombinasi2D(keb,kopVal);
-            }
-        }); });
-    }
+    poltarSets.forEach(poltar=>{
+        if(poltar.as) poltar.as.split('').forEach(d=>asSet.add(d));
+        if(poltar.kop) poltar.kop.split('').forEach(d=>kopSet.add(d));
+        if(poltar.kepala!=="" && poltar.ekor!==""){
+            let arrKep=poltar.kepala.split(''); let arrEkor=poltar.ekor.split('');
+            arrKep.forEach(kep=>{ arrEkor.forEach(ekor=>{
+                let line=kep+ekor;
+                tambahKombinasi2D(line,poltar.kop);
+                if(isBBPoltar){
+                    let keb=ekor+kep;
+                    tambahKombinasi2D(keb,poltar.kop);
+                }
+            }); });
+        }
+    });
 
     // 2. Tardal
     let tdAsVal=document.getElementById('tdAs').value;
     let tdKopVal=document.getElementById('tdKop').value;
-    let td2DVal=document.getElementById('td2D').value;
+    let tdAs2Val=document.getElementById('tdAs2').value;
+    let tdKop2Val=document.getElementById('tdKop2').value;
+    let td2DValues=[
+        {digits:document.getElementById('td2D').value,kop:tdKopVal},
+        {digits:document.getElementById('td2D2').value,kop:tdKop2Val}
+    ];
     let isBBTardal=document.getElementById('bbTardal').checked;
 
     if(tdAsVal) tdAsVal.split('').forEach(d=>asSet.add(d));
     if(tdKopVal) tdKopVal.split('').forEach(d=>kopSet.add(d));
+    if(tdAs2Val) tdAs2Val.split('').forEach(d=>asSet.add(d));
+    if(tdKop2Val) tdKop2Val.split('').forEach(d=>kopSet.add(d));
 
-    if(td2DVal!=="" && td2DVal.length>=1){
-        let arr=td2DVal.split('');
+    td2DValues.forEach(tardal=>{
+        if(tardal.digits==="") return;
+        let arr=tardal.digits.split('');
         for(let i=0;i<arr.length;i++){
             for(let j=0;j<arr.length;j++){
                 let line=arr[i]+arr[j];
-                tambahKombinasi2D(line,tdKopVal);
+                tambahKombinasi2D(line,tardal.kop);
                 if(isBBTardal){
                     let keb=arr[j]+arr[i];
-                    tambahKombinasi2D(keb,tdKopVal);
+                    tambahKombinasi2D(keb,tardal.kop);
                 }
             }
         }
-    }
+    });
 
     if(kombinasi2D.size===0){ alert("Isi KEPALA+EKOR atau Tardal 2D dulu!"); return; }
 
@@ -314,8 +349,18 @@ function prosesAngkaMain(){
     let sourceBy2D=document.getElementById('inputAngka').value.trim()===globalData.master2D.join('*') ? globalData.sourceBy2D : null;
     // Jika user edit manual inputAngka tanpa klik gabung, coba ambil AS KOP dari input atas lagi
     if(asSet.length===0 || kopSet.length===0){
-        let tmpAs=new Set([...(document.getElementById('grupAs').value||''),...(document.getElementById('tdAs').value||'')]);
-        let tmpKop=new Set([...(document.getElementById('grupKop').value||''),...(document.getElementById('tdKop').value||'')]);
+        let tmpAs=new Set([
+            ...(document.getElementById('grupAs').value||''),
+            ...(document.getElementById('grupAs2').value||''),
+            ...(document.getElementById('tdAs').value||''),
+            ...(document.getElementById('tdAs2').value||'')
+        ]);
+        let tmpKop=new Set([
+            ...(document.getElementById('grupKop').value||''),
+            ...(document.getElementById('grupKop2').value||''),
+            ...(document.getElementById('tdKop').value||''),
+            ...(document.getElementById('tdKop2').value||'')
+        ]);
         asSet=Array.from(tmpAs).filter(Boolean).sort();
         kopSet=Array.from(tmpKop).filter(Boolean).sort();
         globalData.asSet=asSet; globalData.kopSet=kopSet;
@@ -387,6 +432,167 @@ function tampilkanHasilKategori(kode,set2D,asSet,kopSet,listFilter,sourceBy2D){
     document.getElementById('am-pecah-'+kode).innerText=amPecah.size>0 ? 'AM: '+Array.from(amPecah).join(', ') : '';
 }
 
+function escapeXml(value){
+    return String(value).replace(/[&<>"']/g,character=>({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'
+    })[character]);
+}
+
+function kolomExcel(index){
+    let name='';
+    while(index>=0){
+        name=String.fromCharCode(index%26+65)+name;
+        index=Math.floor(index/26)-1;
+    }
+    return name;
+}
+
+function hitungCrc32(bytes){
+    let crc=0xffffffff;
+    bytes.forEach(byte=>{
+        crc^=byte;
+        for(let i=0;i<8;i++) crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+    });
+    return (crc^0xffffffff)>>>0;
+}
+
+function buatZipTanpaKompresi(files){
+    let encoder=new TextEncoder();
+    let localFiles=[];
+    let centralFiles=[];
+    let localOffset=0;
+
+    files.forEach(file=>{
+        let name=encoder.encode(file.name);
+        let data=encoder.encode(file.content);
+        let crc=hitungCrc32(data);
+        let local=new Uint8Array(30+name.length+data.length);
+        let localView=new DataView(local.buffer);
+        localView.setUint32(0,0x04034b50,true);
+        localView.setUint16(4,20,true);
+        localView.setUint16(6,0x0800,true);
+        localView.setUint16(8,0,true);
+        localView.setUint16(10,0,true);
+        localView.setUint16(12,0x21,true);
+        localView.setUint32(14,crc,true);
+        localView.setUint32(18,data.length,true);
+        localView.setUint32(22,data.length,true);
+        localView.setUint16(26,name.length,true);
+        localView.setUint16(28,0,true);
+        local.set(name,30);
+        local.set(data,30+name.length);
+        localFiles.push(local);
+
+        let central=new Uint8Array(46+name.length);
+        let centralView=new DataView(central.buffer);
+        centralView.setUint32(0,0x02014b50,true);
+        centralView.setUint16(4,20,true);
+        centralView.setUint16(6,20,true);
+        centralView.setUint16(8,0x0800,true);
+        centralView.setUint16(10,0,true);
+        centralView.setUint16(12,0,true);
+        centralView.setUint16(14,0x21,true);
+        centralView.setUint32(16,crc,true);
+        centralView.setUint32(20,data.length,true);
+        centralView.setUint32(24,data.length,true);
+        centralView.setUint16(28,name.length,true);
+        centralView.setUint16(30,0,true);
+        centralView.setUint16(32,0,true);
+        centralView.setUint16(34,0,true);
+        centralView.setUint16(36,0,true);
+        centralView.setUint32(38,0,true);
+        centralView.setUint32(42,localOffset,true);
+        central.set(name,46);
+        centralFiles.push(central);
+        localOffset+=local.length;
+    });
+
+    let centralSize=centralFiles.reduce((total,file)=>total+file.length,0);
+    let end=new Uint8Array(22);
+    let endView=new DataView(end.buffer);
+    endView.setUint32(0,0x06054b50,true);
+    endView.setUint16(4,0,true);
+    endView.setUint16(6,0,true);
+    endView.setUint16(8,files.length,true);
+    endView.setUint16(10,files.length,true);
+    endView.setUint32(12,centralSize,true);
+    endView.setUint32(16,localOffset,true);
+    endView.setUint16(20,0,true);
+    return new Blob([...localFiles,...centralFiles,end],{
+        type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    });
+}
+
+function unduhHasilXlsx(){
+    let kategori=[
+        {kode:'all',nama:'Semua Masuk',id2D:'out-all',id3D:'out-all-3d',id4D:'out-all-4d'},
+        {kode:'1',nama:'Pecah 1 AM',id2D:'out-1',id3D:'out-1-3d',id4D:'out-1-4d'},
+        {kode:'2',nama:'Pecah 2 AM',id2D:'out-2',id3D:'out-2-3d',id4D:'out-2-4d'},
+        {kode:'3',nama:'Pecah 3 AM',id2D:'out-3',id3D:'out-3-3d',id4D:'out-3-4d'},
+        {kode:'4',nama:'Pecah 4+ AM',id2D:'out-4',id3D:'out-4-3d',id4D:'out-4-4d'}
+    ];
+    let rows=[[
+        'Kategori','Jumlah 2D','AM Pecah','2D Tanpa Kembar','2D Kembar',
+        '3D Tanpa Kembar','3D Kembar','4D Tanpa Kembar','4D Kembar'
+    ]];
+    let getOutput=id=>{
+        let output=document.getElementById(id);
+        if(!output) return '';
+        let value=output.innerText.trim();
+        return value==='-' || value.startsWith('- (') ? '' : value;
+    };
+
+    kategori.forEach(item=>{
+        if(document.getElementById('box-'+item.kode).style.display==='none') return;
+        let jumlah2D=document.getElementById('count-'+item.kode).innerText;
+        let amPecah=document.getElementById('am-pecah-'+item.kode).innerText.replace(/^AM:\s*/,'');
+        rows.push([
+            item.nama,jumlah2D,amPecah,
+            getOutput(item.id2D+'-unik'),getOutput(item.id2D+'-kembar'),
+            getOutput(item.id3D+'-unik'),getOutput(item.id3D+'-kembar'),
+            getOutput(item.id4D+'-unik'),getOutput(item.id4D+'-kembar')
+        ]);
+    });
+
+    if(rows.length===1){
+        alert('Belum ada hasil untuk diunduh!');
+        return;
+    }
+
+    let namaFile=document.getElementById('namaFileXlsx').value.trim()
+        .replace(/\.xlsx$/i,'')
+        .replace(/[<>:"/\\|?*\u0000-\u001f]/g,'_')
+        .replace(/[. ]+$/,'');
+    if(!namaFile){
+        alert('Masukkan nama file XLSX!');
+        return;
+    }
+
+    let sheetRows=rows.map((row,rowIndex)=>{
+        let cells=row.map((value,columnIndex)=>
+            '<c r="'+kolomExcel(columnIndex)+(rowIndex+1)+'" t="inlineStr"><is><t xml:space="preserve">'+escapeXml(value)+'</t></is></c>'
+        ).join('');
+        return '<row r="'+(rowIndex+1)+'">'+cells+'</row>';
+    }).join('');
+    let widths=[20,14,32,32,32,32,32,32,32].map((width,index)=>
+        '<col min="'+(index+1)+'" max="'+(index+1)+'" width="'+width+'" customWidth="1"/>'
+    ).join('');
+    let files=[
+        {name:'[Content_Types].xml',content:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'},
+        {name:'_rels/.rels',content:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+        {name:'xl/workbook.xml',content:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Hasil Filter AM" sheetId="1" r:id="rId1"/></sheets></workbook>'},
+        {name:'xl/_rels/workbook.xml.rels',content:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>'},
+        {name:'xl/worksheets/sheet1.xml',content:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>'+widths+'</cols><sheetData>'+sheetRows+'</sheetData></worksheet>'}
+    ];
+    let file=buatZipTanpaKompresi(files);
+    let url=URL.createObjectURL(file);
+    let link=document.createElement('a');
+    link.href=url;
+    link.download=namaFile+'.xlsx';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
 function hitungUlangBiaya(){
     ['all','1','2','3','4'].forEach(kode=>{
         let box=document.getElementById('box-'+kode);
@@ -404,7 +610,7 @@ function salinFormatBet(outputId,betInputId,btn){
     navigator.clipboard.writeText(finalText).then(()=>{ let awal=btn.innerText; btn.innerText="Tersalin!"; btn.style.backgroundColor="#2ecc71"; setTimeout(()=>{btn.innerText=awal; btn.style.backgroundColor="#7f8c8d";},1200); });
 }
 function resetSemua(){
-    ['grupAs','grupKop','grupKepala','grupEkor','tdAs','tdKop','td2D','inputAngkaMati'].forEach(id=>{document.getElementById(id).value="";});
+    ['grupAs','grupKop','grupKepala','grupEkor','grupAs2','grupKop2','grupKepala2','grupEkor2','tdAs','tdKop','td2D','tdAs2','tdKop2','td2D2','inputAngkaMati'].forEach(id=>{document.getElementById(id).value="";});
     resetAngkaMainOnly();
     globalData={asSet:[],kopSet:[],master2D:[],sourceBy2D:{}};
 }
