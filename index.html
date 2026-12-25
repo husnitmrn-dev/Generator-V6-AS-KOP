@@ -103,7 +103,7 @@
     <div class="section-border filter-section">
         <div class="section-title" style="color: #dc3545;">3. FILTER ANGKA MATI (Hanya cek 2D)</div>
         <div class="form-group">
-            <textarea id="inputAngkaMati" class="input-filter" placeholder="Contoh: 86,68,06 - Hanya cek KEPALA+EKOR"></textarea>
+            <textarea id="inputAngkaMati" class="input-filter" placeholder="Contoh: 86,68,06 atau 86*68*06 - Hanya cek KEPALA+EKOR"></textarea>
         </div>
         <div class="btn-group">
             <button class="btn-gabung" onclick="prosesGabungan()">Gabungkan & Proses Semua</button>
@@ -188,7 +188,7 @@
 <script>
 function validasiInput(input){ let b=input.value.replace(/[^0-9]/g,''); input.value=Array.from(new Set(b)).join(''); }
 function formatRupiah(a){ return "Rp "+a.toLocaleString('id-ID'); }
-function getAngkaMati(){ let raw=document.getElementById('inputAngkaMati').value; if(!raw||raw.trim()==="") return []; return raw.match(/\d{2}/g)||[]; }
+function getAngkaMati(){ let raw=document.getElementById('inputAngkaMati').value; if(!raw||raw.trim()==="") return []; return raw.replace(/\*/g,',').match(/\d{2}/g)||[]; }
 function isAngkaMati(line2D){ let daftar=getAngkaMati(); if(daftar.length===0) return false; return daftar.includes(line2D); }
 
 let globalCounts={all:0,p1:0,p2:0,p3:0,p4:0};
