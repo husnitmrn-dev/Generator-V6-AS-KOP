@@ -188,7 +188,7 @@
 <script>
 function validasiInput(input){ let b=input.value.replace(/[^0-9]/g,''); input.value=Array.from(new Set(b)).join(''); }
 function formatRupiah(a){ return "Rp "+a.toLocaleString('id-ID'); }
-function getAngkaMati(){ let raw=document.getElementById('inputAngkaMati').value; if(!raw||raw.trim()==="") return []; return raw.replace(/\*/g,',').match(/\d{2}/g)||[]; }
+function getAngkaMati(){ let raw=document.getElementById('inputAngkaMati').value; if(!raw||raw.trim()==="") return []; return raw.split(/[,*]/).map(angka=>angka.trim()).filter(angka=>/^\d{2}$/.test(angka)); }
 function isAngkaMati(line2D){ let daftar=getAngkaMati(); if(daftar.length===0) return false; return daftar.includes(line2D); }
 
 let globalCounts={all:0,p1:0,p2:0,p3:0,p4:0};
